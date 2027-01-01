@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Frankie • The Library","version":"5.5.0","description":"Save one ChatGPT transcript locally and preserve alternate paths you open in Versions.","devtools_page":"devtools.html","content_security_policy":{"extension_pages":"script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"}}

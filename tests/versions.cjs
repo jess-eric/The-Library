@@ -1,0 +1,23 @@
+const fs=require('node:fs'), assert=require('node:assert/strict'), {randomUUID:id}=require('node:crypto')
+const files=['policy','versions'].map(n=>fs.readFileSync(__dirname+'/../Frankie-v5.5/'+n+'.js','utf8'))
+const {addVersions,branchText,audit}=new Function('const uuid=/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;\n'+files.join('\n')+'\nreturn {addVersions,branchText,audit}')()
+const anchor=id(),main=new Set([anchor]),empty={messages:new Map(),paths:new Map()}
+const row=(type,part,extra={})=>({id:id(),author:{role:'user'},content:{content_type:type,parts:[part]},...extra})
+const a=row('text','hello'),h=row('model_editable_context','SECRET'),m=row('multimodal_text',{content_type:'image_asset_pointer',asset_pointer:'SECRET'})
+const groups=[[h,row('text','SECRET',{author:{role:'system'}})],[m],[a,h],[row('unknown','SECRET')]]
+const run=(g,old=empty)=>addVersions(old,anchor,g,main)
+const saved=run(groups),batch=saved.paths.get(anchor)
+assert.deepEqual(batch.sequences,[[],[],[a.id],[]])
+assert.deepEqual(batch.reports.map(x=>x.kind),['Internal or hidden only','Media without readable text','Readable text','Other exclusions only'])
+const data={groups:[batch],messages:[...saved.messages.values()]}
+assert(!JSON.stringify(data).includes('SECRET'))
+assert.match(branchText(data),/hello/)
+assert.deepEqual(run(groups,structuredClone(saved)),saved)
+assert.throws(()=>run([[a,a]]))
+assert.throws(()=>run([[]]))
+assert.throws(()=>run([[a]],saved))
+assert.throws(()=>run([[row('text','changed',{id:a.id})]],saved))
+assert.equal(saved.messages.size,1)
+assert.equal(empty.messages.size,0)
+assert.match(audit([{hint:true,id:anchor,content:a.content}],run([[h]]).paths).detail,/Reviewed without text/)
+console.log('Path classification, exclusions, repeat and conflict checks passed')

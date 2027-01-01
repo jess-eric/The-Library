@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><title>Frankie</title>
+<style>body{background:#fbf7ef;color:#153c35;font:15px/1.5 system-ui;margin:24px;max-width:720px}h1{font:32px Georgia;margin:0}input,button{padding:11px;border-radius:7px;border:1px solid #63766a;margin:4px 0}input{width:95%}button{background:#17463b;color:white;cursor:pointer}button:disabled{opacity:.4}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:14px;border-left:4px solid #b27936;max-height:45vh;overflow:auto}</style>
+<small>THE LIBRARY / 05.5 • LOCAL TEST</small><h1>One weekly chat</h1>
+<p>Paste the open chat’s ordinary address, start, then reload the chat once. Scroll up in the conversation until the beginning loads. Keep this panel open. Do not switch branches or send messages during capture.</p>
+<input id=url aria-label="Chat address" placeholder="https://chatgpt.com/…/c/…" autocomplete=off spellcheck=false>
+<button id=start>Start capture</button> <button id=resume disabled>Resume saved</button> <button id=stop>Pause</button> <button id=forget>Delete checkpoint</button>
+<p id=disk role=status>Checking local checkpoint…</p><small>Autosaves text and record IDs in this Chrome profile until deleted. Use one Frankie panel at a time.</small>
+<pre id=info role=status>Idle • No data collected</pre>
+<p id=counts role=status></p>
+<details><summary>Version flags, commentary and exclusions</summary><pre id=audit></pre></details>
+<details><summary>Review transcript</summary><pre id=review></pre></details>
+<p>Text only. Compare both ends and spot-check the middle. The Nexus ZIP excludes files and alternate paths. Page continuity cannot prove every visible message survived.</p>
+<button id=save disabled>Save main ZIP</button>
+<hr><h2>Alternate paths</h2>
+<p>While capture is active, open Versions on a message in the chat, then return to the current version. Only responses observed here are saved. Cached or unopened versions may be missing.</p>
+<pre id=summary role=status>No versions captured.</pre><p id=warning role=alert></p>
+<details><summary>Review alternate paths</summary><pre id=preview></pre></details>
+<button id=plain disabled>Save paths TXT</button> <button id=json disabled>Save paths JSON</button>
+<small>Keep these separate from the Nexus import. Counts cover loaded pages only.</small>
+<hr><details><summary>Check one saved page offline</summary>
+<p>Select a single messages response saved as JSON. This checks the filter without changing your capture. No headers or HAR files.</p>
+<input id=sample type=file accept=".json" aria-label="Saved messages page"><button id=dismiss>Clear preview</button><pre id=sampleResult></pre></details>
+<script src=policy.js></script><script src=versions.js></script><script src=core.js></script><script src=panel.js></script>
+<script src=inspect.js></script>

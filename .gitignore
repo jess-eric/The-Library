@@ -1,0 +1,11 @@
+*
+!/.gitignore
+!/README.md
+!/conversation-template.md
+!/tests/
+!/tests/versions.cjs
+!/Frankie-v5.5/
+!/Frankie-v5.5/*.js
+!/Frankie-v5.5/*.html
+!/Frankie-v5.5/manifest.json
+!/Frankie-v5.5/README.txt
