@@ -18,7 +18,7 @@ Save paths TXT for reading, JSON for preservation. Both are separate from the ma
 
 Commentary • Includes assistant text marked commentary only if addressed to all, finished successfully and not flagged hidden. This infers visibility from fields. Verify against the chat. Other channels beyond final or unset stay excluded. Open Version flags, commentary and exclusions to see the first reason per excluded main record, message IDs, and progress excerpts. Alternate path reports count exclusions by reason across the returned paths, including repeats.
 
-Version flags • Only explicit boolean has_versions on a supported message or its metadata is recognized. The request option include_has_versions does not establish a flag. No flags does not prove there are no versions. Review Versions manually. Live flag availability is unverified.
+Version flags • Only explicit boolean has_versions on a supported message or its metadata is recognized. The request option include_has_versions does not establish a flag. No flags does not prove there are no versions. Review Versions manually. The January 1, 2027 live Chrome test showed 12 flags in one conversation. Three selections were checked. Flag coverage remains unverified.
 
 Offline check • Optional. If the oldest messages response is still available in Network, Copy response only into a local JSON file. Choose it under Check one saved page offline. This checks the filter without scrolling or modifying a checkpoint. It does not build a full ZIP from a partial page. Never share raw responses, HAR, cookies or headers. Keep local files private and clear the clipboard afterward.
 

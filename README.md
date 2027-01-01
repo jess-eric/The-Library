@@ -24,7 +24,7 @@ Imagine remembering a line from a conversation but having no idea what you calle
 | Find a message and bring in the rest | [4. Check and search](#4-check-and-search) |
 | Back up or add newer conversations | [5. Keep your library current](#5-keep-your-library-current) |
 | Put selected notes in Google Drive or let ChatGPT look one up | [Optional Drive bridge](DRIVE.md) |
-| Capture one recent chat between exports | [Optional Frankie 5.5 preview](FRANKIE.md) |
+| Capture one recent chat between exports | [Optional Frankie 5.5 guide](FRANKIE.md) |
 
 Obsidian is the reading and search app. A **vault** is simply a folder it opens. **Nexus AI Chat Importer** is a community add-on that turns the chats inside your export into readable text files ending in `.md` (Markdown). You install Nexus inside Obsidian. Frankie the laptop was our test machine. The optional extension named after it comes much later.
 
@@ -80,7 +80,7 @@ Obsidian is the reading and search app. A **vault** is simply a folder it opens.
 ## Where to go next
 
 - [Google Drive bridge](DRIVE.md) — copy chosen notes privately and test retrieval.
-- [Frankie](FRANKIE.md) — experiment with one chat between exports. This is optional, and live 5.5 testing is pending.
+- [Frankie](FRANKIE.md) — capture one chat between exports. Version 5.5 passed its first live Chrome-to-Obsidian test on January 1, 2027. Nexus reported 1,893 messages and zero failed imports.
 - [Obsidian vaults](https://help.obsidian.md/vault) · [Search](https://help.obsidian.md/plugins/search) · [Nexus setup](https://github.com/Superkikim/nexus-ai-chat-importer/tree/master/docs/user) · [Nexus import and update behavior](https://github.com/Superkikim/nexus-ai-chat-importer/blob/master/docs/user/importing.md)
 
 ## Development hardware

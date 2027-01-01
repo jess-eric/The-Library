@@ -1,8 +1,23 @@
-# Frankie 5.5 · Optional preview
+# Frankie 5.5 · Optional single-chat capture
 
 [Return to the beginner guide](README.md) · [Detailed behavior and limitations](Frankie-v5.5/README.txt)
 
-Use this when you want one conversation between full exports. Start with the official ChatGPT export and Nexus first. This experimental desktop Chrome extension reads the supported text of one saved chat as you load it. It depends on the format ChatGPT sends to your browser. That format can change. Offline tests passed, but live Chrome and end-to-end Nexus testing of this version are pending.
+Use this when you want one conversation between full exports. Start with the official ChatGPT export and Nexus first. This experimental desktop Chrome extension reads the supported text of one saved chat as you load it. It depends on the format ChatGPT sends to your browser. That format can change. Offline tests and the first live end-to-end test passed.
+
+## Live test results · January 1, 2027
+
+We captured one conversation in Chrome, reopened Developer Tools, resumed the saved checkpoint and imported the restored main ZIP into a separate Obsidian vault using Nexus AI Chat Importer.
+
+| Check | Result |
+| --- | --- |
+| Main transcript | 200 linked pages, 934 user messages and 959 assistant messages |
+| Recovery | All 1,893 messages matched the earlier reference export in content and order |
+| Alternate paths | Three of 12 flagged selections tested. A readable branch, a hidden-only path and a mixed-media prompt were handled as expected |
+| Separate downloads | The TXT report matched the readable rendering of the JSON report |
+| Nexus import | One note created, 1,893 messages reported, zero failed imports |
+| Obsidian search | Both previously missed commentary messages, a middle exchange and the ending were found |
+
+The message count matched. We spot-checked the imported note rather than comparing every line. The main ZIP contains text only, with 260 placeholders for omitted non-text items in this test. Nexus listed four attachments. We have not confirmed what it counted. Keep original files and full exports for media and untested branches.
 
 ## Install separately
 
